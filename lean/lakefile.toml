@@ -1,0 +1,10 @@
+name = "q3edgekhit"
+version = "0.1.0"
+defaultTargets = ["q3edge-khitting-hierarchy"]
+
+[[lean_lib]]
+name = "Q3EdgeKHit"
+
+[[lean_exe]]
+name = "q3edge-khitting-hierarchy"
+root = "Main"

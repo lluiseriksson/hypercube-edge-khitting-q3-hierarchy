@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+lean/.lake/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/pdflatex_final.log

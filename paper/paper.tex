@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem{problem}[theorem]{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\exe}{\mathrm{ex}_e}
+\newcommand{\pie}{\pi_e}
+
+\title{\bfseries Lower $k$-Hitting Edge Densities of the $3$-Cube and Doubly-Edge-Punctured $Q_3$ Separations via Exact Rational Flag Algebras}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $1 \le k \le 12$, let $c_e^{(k)}(Q_3)$ denote the minimum asymptotic density of an edge subset $D \subseteq E(Q_n)$ that intersects every $3$-dimensional subcube $Q_3 \subseteq Q_n$ in at least $k$ edges (equivalently, $1 - c_e^{(k)}(Q_3)$ is the edge Tur\'an density of the family $\mathcal{F}_{> 12-k}(Q_3)$ of all $Q_3$-subgraphs with strictly more than $12 - k$ edges).
+While Offner's $4$-coloring gives $c_e^{(1)}(Q_3) \le 1/4$, mod-$3$ edge layers give $c_e^{(2)}(Q_3) \le c_e^{(3)}(Q_3) \le 1/3$, and mod-$2$ edge layers determine $c_e^{(6)}(Q_3) = 1/2$ exactly, no strict separations across the higher steps $k = 3, 4, 5$ were previously certified, nor was any $10$-edge doubly-edge-punctured $3$-cube $Q_3 \setminus \{e_1, e_2\}$ separated below $\pie(Q_3) \ge 3/4$.
+
+Using seven compact $Q_4$-lifted three-way flag-algebra exact integer Cholesky certificates ($21{,}494$ bytes total at scale $S = 4{,}000$, denominator $D_4 = 6{,}144{,}000{,}000$), we certify the entire lower $Q_3$ edge $k$-hitting hierarchy ($3 \le k \le 6$):
+\begin{align*}
+c_e^{(1)}(Q_3) \le \frac{1}{4} < \frac{3}{10} < \frac{77{,}060{,}223}{256{,}000{,}000} &\le c_e^{(3)}(Q_3) \le \frac{1}{3},\\
+c_e^{(3)}(Q_3) \le \frac{1}{3} < \frac{38}{100} < \frac{1{,}532{,}271}{4{,}000{,}000} &\le c_e^{(4)}(Q_3) \le \frac{1}{2},\\
+\frac{5}{12} < \frac{9}{20} < \frac{702{,}872{,}917}{1{,}536{,}000{,}000} &\le c_e^{(5)}(Q_3) \le c_e^{(6)}(Q_3) = \frac{1}{2},
+\end{align*}
+establishing unconditional strict separations $c_e^{(1)}(Q_3) < c_e^{(3)}(Q_3)$ (ruling out any $4$-coloring hitting every $Q_3$ in $\ge 3$ edges) and $c_e^{(3)}(Q_3) < c_e^{(4)}(Q_3)$ across the mod-$3$ threshold $1/3$.
+We further classify all four isomorphism classes of doubly-edge-punctured $3$-cubes $Q_3 \setminus \{e_1, e_2\}$: deleting two adjacent edges ($P_3$) strictly separates below $3/4$,
+\[
+\frac{2}{3} \le \pie(Q_3 \setminus P_3) \le \frac{23{,}356{,}387}{32{,}000{,}000} = 0.72988709375 < \frac{73}{100} < \frac{3}{4} \le \pie(Q_3),
+\]
+whereas antipodal, skew, and opposite-$C_4$ deletions satisfy $\pie \le 195{,}982{,}013/256{,}000{,}000 < 77/100$, $\pie \le 49{,}000{,}203/64{,}000{,}000 < 77/100$, and $\pie \le 4{,}955{,}601/6{,}400{,}000 < 78/100$.
+Every certificate yields an explicit all-$n$ finite-dimension envelope (for example, $\exe(Q_n, Q_3 \setminus P_3)/e(Q_n) < 3/4$ for all $n \ge 145$, and $3$-hitting density $> 1/4$ for all $n \ge 35$), verified by dual AST-audited zero-float pure-stdlib Python scripts (including verbatim exact \texttt{Fraction} global-to-local SOS identity audits) and a zero-dependency Lean~4.31.0 formalization.
+\end{abstract}
+
+\section{Introduction}
+
+Let $Q_n$ denote the $n$-dimensional hypercube graph with vertex set $\{0,1\}^n$ and $e(Q_n) = n 2^{n-1}$ edges.
+Edge-Tur\'an and subcube edge-hitting problems in $Q_n$---initiated by Erd\H{o}s~\cite{erdos1984} and developed by Alon--Krech--Szab\'o~\cite{aks2007}, Offner~\cite{offner2009}, Baber~\cite{baber2012}, and Goldwasser et al.~\cite{goldwasser2018}---study the minimum asymptotic density of an edge set $D \subseteq E(Q_n)$ intersecting every $Q_d$-subcube in at least $k$ edges.
+
+\begin{definition}[Edge $k$-hitting density of $Q_3$-subcubes]
+For $1 \le k \le 12$, an edge set $D \subseteq E(Q_n)$ is a \emph{$k$-hitting edge set for $Q_3$} if $|D \cap E(C)| \ge k$ for every $Q_3$-subcube $C \subseteq Q_n$; equivalently, its complement $G = (V(Q_n), E(Q_n) \setminus D)$ avoids the family $\mathcal{F}_{> 12-k}(Q_3)$ of all $Q_3$-subgraphs having strictly more than $12 - k$ edges.
+By subcube averaging, the minimum density $\min_D |D|/e(Q_n)$ is non-decreasing in $n$, so
+\[
+c_e^{(k)}(Q_3) := \lim_{n \to \infty} \min_{\substack{D \subseteq E(Q_n) \\ \forall C \in \mathcal{Q}_3(Q_n),\, |D \cap E(C)| \ge k}} \frac{|D|}{e(Q_n)}
+\]
+exists and satisfies $k/12 \le c_e^{(k)}(Q_3) \le c_e^{(k+1)}(Q_3)$.
+Similarly, for any fixed subgraph $H \subseteq Q_3$, $\pie(H) := \lim_{n \to \infty} \exe(Q_n, H)/e(Q_n)$ denotes its edge Tur\'an density in $Q_n$.
+\end{definition}
+
+For $k = 1$, Offner's $4$-coloring~\cite{offner2009} yields $c_e^{(1)}(Q_3) \le 1/4$ (equivalently $\pie(Q_3) \ge 3/4$), and a companion $Q_4$-lifted certificate proved $c_e^{(1)}(Q_3) > 4/25$~\cite{eriksson2026q3edge}.
+For $k = 2$ (equivalently $Q_3 \setminus e$), a companion certificate established $c_e^{(2)}(Q_3) \ge 1{,}490{,}841/6{,}400{,}000 > 23/100$ alongside the vertex-punctured separation $\pie(Q_3 \setminus v) < 7/10 < 3/4 \le \pie(Q_3)$~\cite{eriksson2026puncturedq3}.
+In the upper half $7 \le k \le 12$, star double-counting immediately settles $c_e^{(10)}(Q_3) = c_e^{(11)}(Q_3) = c_e^{(12)}(Q_3) = 1$: if $|E(G) \cap E(C)| \le 2$ for every $Q_3$-subcube $C$, then every vertex $v \in V(Q_n)$ has degree $\deg_G(v) \le 2$ (any three edges incident to $v$ span a unique $Q_3$), forcing $|E(G)| \le 2^n = \frac{2}{n} e(Q_n) \to 0$.
+In contrast, the lower edge-hitting hierarchy $3 \le k \le 5$ (up to the exact parity threshold $c_e^{(6)}(Q_3) = 1/2$) and the four $10$-edge doubly-edge-punctured $3$-cubes $Q_3 \setminus \{e_1, e_2\}$ remained completely open.
+
+\subsection{Main Results}
+
+Mirroring our companion vertex-hitting study of $Q_4$~\cite{eriksson2026khitq4}, we certify the entire lower $Q_3$ edge $k$-hitting hierarchy ($3 \le k \le 6$) and classify all four doubly-edge-punctured $3$-cubes $Q_3 \setminus \{e_1, e_2\}$.
+
+\begin{theorem}[Lower $Q_3$ edge $k$-hitting hierarchy ($3 \le k \le 6$) and strict separations]\label{thm:ehier}
+The edge $k$-hitting densities of $3$-cubes in $Q_n$ satisfy the exact rational bounds
+\begin{align*}
+c_e^{(1)}(Q_3) \;\le\; \frac{1}{4} \;<\; \frac{3}{10} \;<\; \frac{77{,}060{,}223}{256{,}000{,}000} &= 0.30101649609375 \;\le\; c_e^{(3)}(Q_3) \;\le\; \frac{1}{3},\\
+c_e^{(3)}(Q_3) \;\le\; \frac{1}{3} \;<\; \frac{38}{100} \;<\; \frac{1{,}532{,}271}{4{,}000{,}000} &= 0.38306775 \;\le\; c_e^{(4)}(Q_3) \;\le\; \frac{1}{2},\\
+\frac{5}{12} \;<\; \frac{9}{20} \;<\; \frac{702{,}872{,}917}{1{,}536{,}000{,}000} &= 0.457599561848958\ldots \;\le\; c_e^{(5)}(Q_3) \;\le\; c_e^{(6)}(Q_3) = \frac{1}{2}.
+\end{align*}
+In particular, both $c_e^{(1)}(Q_3) < c_e^{(3)}(Q_3)$ (closing $61.22\%$ of $[1/4, 1/3]$) and the modular jump $c_e^{(3)}(Q_3) < c_e^{(4)}(Q_3)$ are unconditionally strict, and $c_e^{(5)}(Q_3)$ closes $49.12\%$ of $[5/12, 1/2]$.
+Explicit all-$n$ finite-dimension envelopes prove $c_e^{(3)}(Q_n) > 1/4$ for $n \ge 35$, $c_e^{(4)}(Q_n) > 1/3$ for $n \ge 64$, and $c_e^{(5)}(Q_n) > 5/12$ for $n \ge 38$ (all sharp; Table~\ref{tab:env}).
+\end{theorem}
+
+\begin{theorem}[Complete classification of doubly-edge-punctured $3$-cubes $Q_3 \setminus \{e_1, e_2\}$]\label{thm:doubly}
+Up to $B_3$-automorphism, deleting two edges from $Q_3$ yields exactly four $10$-edge graphs: adjacent edges ($Q_3 \setminus P_3$), antipodal parallel edges ($Q_3^{(-2,\mathrm{anti})}$), orthogonal skew edges ($Q_3^{(-2,\mathrm{skew})}$), and opposite edges of a $4$-cycle ($Q_3^{(-2,\mathrm{opp})}$).
+Their global edge Tur\'an densities in $Q_n$ satisfy
+\begin{align*}
+\frac{2}{3} \;\le\; \pie(Q_3 \setminus P_3) &\;\le\; \frac{23{,}356{,}387}{32{,}000{,}000} = 0.72988709375 \;<\; \frac{73}{100} \;<\; \frac{3}{4} \;\le\; \pie(Q_3),\\
+\frac{2}{3} \;\le\; \pie\bigl(Q_3^{(-2,\mathrm{anti})}\bigr) &\;\le\; \frac{195{,}982{,}013}{256{,}000{,}000} = 0.76555473828125 \;<\; \frac{77}{100},\\
+\frac{2}{3} \;\le\; \pie\bigl(Q_3^{(-2,\mathrm{skew})}\bigr) &\;\le\; \frac{49{,}000{,}203}{64{,}000{,}000} = 0.765628171875 \;<\; \frac{77}{100},\\
+\frac{2}{3} \;\le\; \pie\bigl(Q_3^{(-2,\mathrm{opp})}\bigr) &\;\le\; \frac{4{,}955{,}601}{6{,}400{,}000} = 0.77431265625 \;<\; \frac{78}{100}.
+\end{align*}
+In particular, $Q_3 \setminus P_3$ separates strictly below $\pie(Q_3) \ge 3/4$ (and already satisfies $\exe(Q_n, Q_3 \setminus P_3)/e(Q_n) < 3/4$ for every finite dimension $n \ge 145$, sharp at $n = 144$), while the other three beat $Q_3$-averaging $5/6$ for all $n \ge 19$, $n \ge 19$, and $n \ge 28$ respectively (Table~\ref{tab:env}).
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/q3_edge_khitting_hierarchy.pdf}
+\caption{Summary of Theorems~\ref{thm:ehier} and~\ref{thm:doubly}.
+(a) Lower $Q_3$ edge $k$-hitting hierarchy ($1 \le k \le 6$), distinguishing prior companion lower bounds ($k=1,2$~\cite{eriksson2026q3edge,eriksson2026puncturedq3}, dashed) from this work ($3 \le k \le 5$, solid), exact parity $c_e^{(6)}(Q_3) = 1/2$, trivial $Q_3$-averaging ($k/12$), and coloring/layer upper bounds ($1/4, 1/3, 1/2$).
+(b) Explicit all-$n$ finite-dimension envelopes for $k = 3, 4, 5$ and $Q_3 \setminus P_3$ with labeled thresholds $3/4$, $2/3$, and $7/12$.}
+\label{fig:q3ehit}
+\end{figure}
+
+\section{Modular Edge-Layer Constructions and Rigidity of \texorpdfstring{$Q_3 \setminus \{e_1, e_2\}$}{Q\_3 \textbackslash{} \{e\_1, e\_2\}}}
+
+\begin{proposition}[Modular edge layers and global $2/3$ lower bound]\label{prop:layers}
+For every $n \ge 3$:
+\begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=2pt]
+\item \textbf{Mod-$3$ edge layers ($c_e^{(3)}(Q_3) \le 1/3$):}
+Partition $E(Q_n)$ into three classes $E_{n,r}^{(3)} = \{uv \in E(Q_n) : \min(|u|_1, |v|_1) \equiv r \pmod 3\}$ ($r \in \{0,1,2\}$).
+In any $Q_3$-subcube of base vertex weight $w$, the $12$ edges split into $3$ edges at level $w$, $6$ at level $w+1$, and $3$ at level $w+2$.
+Thus every $E_{n,r}^{(3)}$ hits every $Q_3$ in $3$, $6$, or $3$ edges ($\ge 3$), giving $c_e^{(3)}(Q_3) \le 1/3$ by three-way pigeonhole.
+\item \textbf{Mod-$2$ edge layers ($c_e^{(6)}(Q_3) = 1/2$):}
+Each parity edge class $E_{n,r}^{(2)} = \{uv : \min(|u|_1, |v|_1) \equiv r \pmod 2\}$ hits every $Q_3$ in either $3 + 3 = 6$ or $6$ edges, proving $c_e^{(4)}(Q_3) \le c_e^{(5)}(Q_3) \le c_e^{(6)}(Q_3) \le 1/2$, while $Q_3$-averaging yields $c_e^{(6)}(Q_3) \ge 6/12 = 1/2$.
+\item \textbf{Simple $3$-coloring lower bound ($\pie(Q_3 \setminus \{e_1, e_2\}) \ge 2/3$):}
+Under the $3$-edge-coloring $\chi(e) = (l(e) - r(e)) \pmod 3$~\cite{eriksson2026puncturedq3}, where $l(e)$ and $r(e)$ count $1$-bits strictly left and right of the edge's direction coordinate, every color class contains a $2$-matching in every $Q_3$-subcube (verified exhaustively across all $27$ cases).
+Deleting the smallest color class leaves a $(Q_3 \setminus v)$-free subgraph of density $\ge 2/3$, which is simultaneously free of all global copies of $Q_3 \setminus P_3$ (since $Q_3 \setminus v \subset Q_3 \setminus P_3$) and of all subcube-embedded copies of $Q_3^{(-2,\mathrm{anti})}$, $Q_3^{(-2,\mathrm{skew})}$, and $Q_3^{(-2,\mathrm{opp})}$ (and hence of all global copies by Proposition~\ref{prop:rigid}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Subcube rigidity and global monotonicity for $Q_3 \setminus \{e_1, e_2\}$]\label{prop:rigid}
+In $Q_n$ ($n \ge 3$):
+\begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=2pt]
+\item Every subgraph copy of $Q_3^{(-2,\mathrm{opp})}$, $Q_3^{(-2,\mathrm{anti})}$, or $Q_3^{(-2,\mathrm{skew})}$ in $Q_n$ spans a unique $Q_3$-subcube.
+\item For $Q_3 \setminus P_3$ (which has a degree-$1$ pendant vertex), any global $(Q_3 \setminus P_3)$-free subgraph $G \subseteq Q_n$ contains no $Q_3 \setminus P_3$ inside any $Q_3$-subcube; hence our local $Q_4$-lifted upper bound holds for global subgraph copies, while $Q_3 \setminus v \subset Q_3 \setminus P_3$ yields the global lower bound $\pie(Q_3 \setminus P_3) \ge \pie(Q_3 \setminus v) \ge 2/3$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (a), recall that in $Q_n$ every $C_4$ spans a unique $Q_2$-face and two $C_4$'s sharing an edge span a unique $Q_3$.
+In $Q_3^{(-2,\mathrm{opp})}$ (missing $\{000\text{-}001, 010\text{-}011\}$), the faces $\{x_2=0\}$ and $\{x_2=1\}$ are connected by the intact face $\{x_0=1\}$, sharing two edges with them and fixing all $8$ vertices in a unique $Q_3$.
+In $Q_3^{(-2,\mathrm{anti})}$ (missing $\{000\text{-}001, 110\text{-}111\}$), the intact faces $\{x_0=0\}$ ($000\text{-}010\text{-}110\text{-}100$), $\{x_0=1\}$ ($001\text{-}011\text{-}111\text{-}101$), and $\{x_1=0\}$ ($000\text{-}100\text{-}101\text{-}001$) share the edges $000\text{-}100$ and $001\text{-}101$, fixing all $8$ vertices in a unique $Q_3$.
+In $Q_3^{(-2,\mathrm{skew})}$ (missing $\{000\text{-}001, 010\text{-}110\}$), the faces $\{x_2=1\}$ ($100\text{-}110\text{-}111\text{-}101$) and $\{x_0=1\}$ ($001\text{-}011\text{-}111\text{-}101$) share edge $101\text{-}111$, uniquely determining a $Q_3$-subcube $C$ containing six vertices including $100$ and $011$ at Hamming distance $3$; the remaining two vertices $000$ and $010$ form a length-$3$ path $100\text{-}000\text{-}010\text{-}011$, and every geodesic of length $3$ between vertices at Hamming distance $3$ in $Q_n$ uses only the three coordinates where they differ, forcing $000, 010 \in V(C)$.
+Part (b) is immediate by subgraph monotonicity ($Q_3 \setminus v \subset Q_3 \setminus P_3$) and inclusion of subcube copies inside global copies.
+\end{proof}
+
+\section{\texorpdfstring{$Q_4$}{Q\_4}-Lifted Three-Way Dichotomy and Exact Integer Certificates}
+
+We deploy the $Q_4$-lifted three-way edge flag-algebra dichotomy established in~\cite{eriksson2026q3edge,eriksson2026puncturedq3} at integer Cholesky scale $S = 4{,}000$ ($D_3 := 48 S^2 = 768{,}000{,}000$, $D_4 := 384 S^2 = 6{,}144{,}000{,}000$).
+Each certificate stores exact integer Cholesky factors $L_{01} \in \Z^{2 \times r_{01}}$, $L_{12}^{(t)} \in \Z^{8 \times r_{12}^{(t)}}$ ($t \in \{0,1\}$), $L_{02} \in \Z^{10 \times r_{02}}$ (on the $10$ swap-symmetry classes of $Q_2$ edge masks), and $L_{23}^{(\tau)} \in \Z^{n_\tau \times r_\tau}$ supported exclusively on a sparse active set $A$ of $10$--$12$ tight $Q_3$-orbits ($\tau \in \{0,1,3,5,7,15\}$, the $6$ canonical $B_2$-orbits of $Q_2$ edge subsets), reconstructing exact integer PSD Gram matrices $Q = L L^\top$ and exact integer $\mathrm{Stab}_{B_2}(\tau)$-symmetrized blocks $Q_{23,\mathrm{sym}}^{(\tau)} := \frac{16}{|\mathrm{Stab}_{B_2}(\tau)|}\sum_{g \in \mathrm{Stab}_{B_2}(\tau)} P_g^\top Q_{23}^{(\tau)} P_g$ (noting $|\mathrm{Stab}_{B_2}(\tau)| \mid 16$).
+
+For each admissible $Q_3$-orbit $o$, define its $Q_3$-level score
+\[
+q_3(o) := 4 S^2 |E(o)| + \sum_{g \in B_3} \bigl(Q_{12}^{(t_g)}[f_1^g, f_2^g] + Q_{01}[a_g, b_g]\bigr).
+\]
+For every admissible $Q_4$-subcube $H$, letting $k_A(H) \in \{0,\dots,8\}$ count its $Q_3$-facets in $A$, its $Q_4$-level local score is
+\begin{align*}
+F_4(H) :={}& \sum_{F \text{ facet of } H} q_3(\mathrm{orb}(F))
+ + \sum_{(F_1, F_2) \text{ adj.}} Q_{23,\mathrm{sym}}^{(\tau)}[F_1, F_2]\,\mathbf{1}_{F_1, F_2 \in A}\\
+&+ 8 \sum_{(R_1, R_2) \text{ disj. } Q_2 \text{ at } v \in H} Q_{02}[\bar{R}_1, \bar{R}_2],
+\end{align*}
+where the adjacent-facet sum ranges over all $24$ unordered pairs of adjacent $Q_3$-facets of $H$ and the $(0,2)$ sum ranges over all $48$ vertex-rooted unordered pairs of coordinate-disjoint $Q_2$-faces in $H$.
+Because $Q_{23,\mathrm{sym}}$ vanishes whenever $F_1 \notin A$ or $F_2 \notin A$ and every entry of $Q_{02}$ satisfies $Q_{02}[i,j] \le d_{02}^{\max} := \max_r Q_{02}[r,r]$ (by Cauchy--Schwarz), bounding $F_4(H)$ over all admissible $Q_4$-subcubes partitions exhaustively into three finite cases:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+\item \textbf{Case 2a ($k_A(H) \le 1$):} Zero $(2,3)$ contribution, bounded directly by $\max\bigl(\max_{o \in A} q_3(o) + 7 \max_{o \notin A} q_3(o),\, 8 \max_{o \notin A} q_3(o)\bigr) + 384\,d_{02}^{\max}$.
+\item \textbf{Case 2b ($k_A(H) = 2$ on opposite $Q_3$-facets):} Zero $(2,3)$ contribution; every opposite pair of $A$-facets and all compatible non-$A$ side facets are exhaustively enumerated (up to $45{,}993$ valid profiles).
+\item \textbf{Case 1 ($\ge 1$ pair of adjacent $A$-facets):} Every canonical unordered adjacent $A$-pair $(P = 201\text{--}343)$ is extended across all $2^{12}$ bit assignments to the remaining $12$ edges of $Q_4$ (up to $1{,}209{,}414$ valid $Q_4$ subgraphs), evaluating $F_4(H)$ exactly in integer arithmetic.
+\end{itemize}
+Globally on $Q_n$ ($n \ge 4$), the exact global-to-local SOS identity
+\begin{equation}\label{eq:sos}
+\frac{|E(G)|}{e(Q_n)} + G_{01} + G_{12} + G_{02} + G_{23}
+\;=\; \frac{1}{N_4(n)\,D_4}\sum_{H \in \mathcal{Q}_4(Q_n)} F_4(H) + E_{01} + E_{12} + E_{02}^{(1)} + E_{02}^{(2)} + E_{23}
+\end{equation}
+holds identically (with $G_\bullet \ge 0$). Defining the exact matrix diagonal maxima
+\begin{align*}
+d_{01}^{\max} &:= \max_i Q_{01}[i,i], &
+d_{12}^{\max} &:= \max_{t,f} Q_{12}^{(t)}[f,f],\\
+d_{23}^{\max} &:= \max_{\tau, i} Q_{23,\mathrm{sym}}^{(\tau)}[i,i], &
+d_{02}^{\max} &:= \max_r Q_{02}[r,r],
+\end{align*}
+and bounding the diagonal and overlap remainders directly gives the universal all-$n$ envelope ($n \ge 4$):
+\begin{equation}\label{eq:env4}
+\frac{|E(G)|}{e(Q_n)} \;\le\; L + \frac{C_1}{n-1} + \frac{C_2}{n-2} + \frac{C_3}{n-3} + \frac{C_4}{(n-2)(n-3)},
+\end{equation}
+where $L = M_{\mathrm{tot}}/D_4$, $C_1 = d_{01}^{\max}/S^2$, $C_2 = d_{12}^{\max}/S^2$, $C_3 = d_{23}^{\max}/(16 S^2) + 4 d_{02}^{\max}/S^2$, and $C_4 = 2 d_{02}^{\max}/S^2$ (Tables~\ref{tab:c32}--\ref{tab:env}).
+
+\begin{table}[t]
+\centering
+\caption{Exact $Q_4$-lifted integer Cholesky certificates for Theorems~\ref{thm:ehier}--\ref{thm:doubly} ($S = 4{,}000$, $D_4 = 6{,}144{,}000{,}000$, $21{,}494$ bytes total).}
+\label{tab:c32}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Problem & Orbits & $|A|$ & Certified $\pie$ UB & Certified $c_e$ LB & Size & Case-1 Valid $Q_4$ \\
+\midrule
+$c_e^{(3)}(Q_3)$ & $138$ & $10$ & $178{,}939{,}777 / 256{,}000{,}000$ & $77{,}060{,}223 / 256{,}000{,}000$ & $3{,}749$ B & $832{,}136$ \\
+$c_e^{(4)}(Q_3)$ & $129$ & $10$ & $2{,}467{,}729 / 4{,}000{,}000$ & $1{,}532{,}271 / 4{,}000{,}000$ & $2{,}788$ B & $623{,}024$ \\
+$c_e^{(5)}(Q_3)$ & $111$ & $12$ & $833{,}127{,}083 / 1{,}536{,}000{,}000$ & $702{,}872{,}917 / 1{,}536{,}000{,}000$ & $2{,}535$ B & $520{,}344$ \\
+$Q_3 \setminus P_3$ & $141$ & $10$ & $23{,}356{,}387 / 32{,}000{,}000$ & $8{,}643{,}613 / 32{,}000{,}000$ & $4{,}071$ B & $729{,}913$ \\
+$Q_3^{(-2,\mathrm{anti})}$ & $141$ & $10$ & $195{,}982{,}013 / 256{,}000{,}000$ & $60{,}017{,}987 / 256{,}000{,}000$ & $3{,}910$ B & $1{,}209{,}414$ \\
+$Q_3^{(-2,\mathrm{skew})}$ & $141$ & $10$ & $49{,}000{,}203 / 64{,}000{,}000$ & $14{,}999{,}797 / 64{,}000{,}000$ & $1{,}714$ B & $726{,}091$ \\
+$Q_3^{(-2,\mathrm{opp})}$ & $141$ & $10$ & $4{,}955{,}601 / 6{,}400{,}000$ & $1{,}444{,}399 / 6{,}400{,}000$ & $2{,}727$ B & $758{,}179$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Exact all-$n$ finite-dimension envelope constants $(C_1, C_2, C_3, C_4)$ in~\eqref{eq:env4} and sharp crossover dimensions $n_0$ (beating Offner's $3/4$, mod-$3$ $2/3$, or $Q_3$-averaging $7/12, 5/6$).}
+\label{tab:env}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Problem & Exact $C_1$ & Exact $C_2$ & Exact $C_3$ & Exact $C_4$ & Target & Sharp $n_0$ \\
+\midrule
+$c_e^{(3)}(Q_3)$ & $567{,}009/16{,}000{,}000$ & $19{,}113{,}107/16{,}000{,}000$ & $1{,}262{,}633/3{,}200{,}000$ & $153{,}567/4{,}000{,}000$ & $< 3/4$ & $n \ge 35$ \\
+$c_e^{(4)}(Q_3)$ & $0$ & $1{,}074{,}313/400{,}000$ & $5{,}508{,}409/16{,}000{,}000$ & $0$ & $< 2/3$ & $n \ge 64$ \\
+$c_e^{(5)}(Q_3)$ & $0$ & $4{,}125{,}693/3{,}200{,}000$ & $1{,}419{,}333/8{,}000{,}000$ & $0$ & $< 7/12$ & $n \ge 38$ \\
+$Q_3 \setminus P_3$ & $1/640{,}000$ & $18{,}237{,}333/8{,}000{,}000$ & $2{,}294{,}103/4{,}000{,}000$ & $313{,}209/8{,}000{,}000$ & $< 3/4$ & $n \ge 145$ \\
+$Q_3^{(-2,\mathrm{anti})}$ & $0$ & $11{,}102{,}623/16{,}000{,}000$ & $1{,}691{,}709/4{,}000{,}000$ & $12{,}973/250{,}000$ & $< 5/6$ & $n \ge 19$ \\
+$Q_3^{(-2,\mathrm{skew})}$ & $0$ & $10{,}022{,}777/16{,}000{,}000$ & $7{,}246{,}781/16{,}000{,}000$ & $0$ & $< 5/6$ & $n \ge 19$ \\
+$Q_3^{(-2,\mathrm{opp})}$ & $1{,}147{,}041/4{,}000{,}000$ & $3{,}130{,}313/8{,}000{,}000$ & $6{,}587{,}087/8{,}000{,}000$ & $380{,}691/8{,}000{,}000$ & $< 5/6$ & $n \ge 28$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dual Zero-Float Verification and Lean~4.31.0 Scope Audit}
+
+All seven compact certificates ($21{,}494$ bytes total) are audited completely outside the floating-point SDP solver in three independent layers:
+
+\begin{enumerate}[label=\textbf{Layer \arabic*.}, leftmargin=4.2em, itemsep=3pt]
+\item \textbf{Primary AST-audited zero-float Python verifier.}\\
+The script \nolinkurl{verify/verify_zero_float.py} audits its own AST (forbidding \texttt{float}, \texttt{complex}, non-path \texttt{/}, and non-stdlib imports) and recursively verifies that every numeric value in all seven JSON certificates is an exact integer.
+From scratch, it enumerates all $4{,}096$ $Q_3$ edge-subsets and $B_3$-orbits, reconstructs exact PSD Gram matrices $Q = L L^\top$ and $\mathrm{Stab}_{B_2}(\tau)$-symmetrized $(2,3)$ blocks, executes the exhaustive three-way $Q_4$ dichotomy (Case~2a, Case~2b, and all Case-1 extensions across all $7$ certificates), checks every finite-$n$ residual constant and sharp crossover of Table~\ref{tab:env}, and verifies modular edge-layer counts and the $27$-case simple $3$-coloring ($6/6$ checks PASS).
+
+\item \textbf{Independent cross-verifier and verbatim SOS identity audit.}\\
+The script \nolinkurl{verify/verify_cross_and_invariance.py} independently verifies Burnside's Lemma orbit counts ($Q_2$: $6$, $Q_3$: $144$), checks exact $\mathrm{Stab}_{B_2}(\tau)$-invariance, $(0,2)$ swap invariance, and Cauchy--Schwarz diagonal domination, evaluates \emph{both} sides of the global-to-local SOS identity~\eqref{eq:sos} in exact \texttt{Fraction} arithmetic across all seven certificates on $Q_4$, $Q_5$, and asymmetric $Q_5$ mod-$2$ edge-layer witnesses (obtaining $\mathrm{LHS} - \mathrm{RHS} = 0$ identically and confirming every per-term residual bound), and audits all strict hierarchy inequalities ($5/5$ checks PASS in $0.36\,\mathrm{s}$).
+
+\item \textbf{Zero-dependency Lean~4.31.0 formalization.}\\
+The module \nolinkurl{lean/Q3EdgeKHit/HierarchyAndEnvelopes.lean} compiles under Lean~4.31.0 with zero external dependencies, zero \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}, and standard axioms only.
+It formally proves the modular edge-layer counting theorems on $\mathbb{N}$ (\nolinkurl{mod3_hits_every_q3_at_least_three}, \nolinkurl{mod2_hits_every_q3_exact_six}), three-way pigeonhole, the $27$-case simple $3$-coloring $2$-matching theorem (\nolinkurl{simple3Color_all27_two_matching}), exact PSD integer Cholesky positivity (\nolinkurl{dotInt_self_nonneg}), all exact rational reductions and strict ordering inequalities, and universal all-$n$ $4$-term envelope monotonicity (\nolinkurl{env4_strict_below_of_step}) establishing all seven sharp crossovers of Table~\ref{tab:env}.
+\end{enumerate}
+
+For transparency of scope: exhaustive Case-1/Case-2b $Q_4$ dichotomy scans execute in Layer~1, while Burnside orbit counts, $\mathrm{Stab}_{B_2}$-invariance, and verbatim exact \texttt{Fraction} global-to-local SOS identity audits execute in Layer~2, and modular counting, $27$-case $3$-coloring, Cholesky positivity, rational reductions, and universal all-$n$ crossover monotonicity are formally proved in Layer~3 (Lean~4).
+
+\section{Open Problems}
+
+\begin{problem}[Exact values of $c_e^{(3)}(Q_3)$, $c_e^{(4)}(Q_3)$, and $c_e^{(5)}(Q_3)$]
+Theorem~\ref{thm:ehier} proves $c_e^{(3)}(Q_3) \in [0.3010, 1/3]$, $c_e^{(4)}(Q_3) \in [0.3830, 1/2]$, and $c_e^{(5)}(Q_3) \in [0.4575, 1/2]$.
+Does $c_e^{(3)}(Q_3) = 1/3$ hold identically (analogous to $\gamma_4^{(5)} = 1/3$~\cite{eriksson2026khitq4}), and does $c_e^{(5)}(Q_3) = 1/2$ hold identically?
+\end{problem}
+
+\begin{problem}[Minimum-degree-$2$ doubly-edge-punctured $3$-cubes vs.\ $3/4$]
+Theorem~\ref{thm:doubly} separates $Q_3 \setminus P_3$ strictly below $3/4$ ($\pie \le 0.7299 < 3/4$), whereas all three minimum-degree-$2$ deletions ($Q_3^{(-2,\mathrm{anti})}$, $Q_3^{(-2,\mathrm{skew})}$, $Q_3^{(-2,\mathrm{opp})}$) yield upper bounds in $(0.765, 0.775)$ at $10$-orbit $Q_4$ lift.
+Do any of these three minimum-degree-$2$ $10$-edge graphs also satisfy $\pie < 3/4$ under larger active sets or $Q_5$-lifted flag algebras?
+\end{problem}
+
+\paragraph{Reproducibility.}
+All source code, all seven exact integer certificates, both AST-audited zero-float verifiers, and the zero-dependency Lean~4.31.0 project are publicly archived under the MIT license at:\\
+\url{https://github.com/lluiseriksson/hypercube-edge-khitting-q3-hierarchy}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
