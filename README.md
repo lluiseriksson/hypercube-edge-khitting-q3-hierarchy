@@ -6,7 +6,7 @@ Seven compact $Q_4$-lifted exact integer Cholesky flag-algebra certificates (`21
   - $c_e^{(1)}(Q_3) \le 1/4 < 3/10 < 77{,}060{,}223 / 256{,}000{,}000 = 0.3010165 \le c_e^{(3)}(Q_3) \le 1/3$ ($< 3/4$ for $n \ge 35$),
   - $c_e^{(3)}(Q_3) \le 1/3 < 38/100 < 1{,}532{,}271 / 4{,}000{,}000 = 0.3830678 \le c_e^{(4)}(Q_3) \le 1/2$ ($< 2/3$ for $n \ge 64$),
   - $5/12 < 9/20 < 702{,}872{,}917 / 1{,}536{,}000{,}000 = 0.4575996 \le c_e^{(5)}(Q_3) \le c_e^{(6)}(Q_3) = 1/2$ ($< 7/12$ for $n \ge 38$).
-- **Theorem 1.2 (Complete Classification of Doubly-Edge-Punctured $3$-Cubes $Q_3 \setminus \{e_1, e_2\}$):**
+- **Theorem 1.2 (Bounds and Rigidity Dichotomy for All Four Doubly-Edge-Punctured $3$-Cubes $Q_3 \setminus \{e_1, e_2\}$):**
   - $2/3 \le \pi_e(Q_3 \setminus P_3) \le 23{,}356{,}387 / 32{,}000{,}000 = 0.7298871 < 73/100 < 3/4 \le \pi_e(Q_3)$ ($< 3/4$ for $n \ge 145$),
   - $2/3 \le \pi_e(Q_3^{(-2,\mathrm{anti})}) \le 195{,}982{,}013 / 256{,}000{,}000 < 77/100$ ($< 5/6$ for $n \ge 19$),
   - $2/3 \le \pi_e(Q_3^{(-2,\mathrm{skew})}) \le 49{,}000{,}203 / 64{,}000{,}000 < 77/100$ ($< 5/6$ for $n \ge 19$),

@@ -156,8 +156,8 @@ theorem all_exact_reductions :
     4704019488 * skewPiD = skewPiN * den4 ∧
     4757376960 * oppPiD = oppPiN * den4 := by decide
 
-/-- Strict ordering across the lower `Q_3` edge k-hitting hierarchy:
-  `1/4 < 3/10 < c_e^(3) < 1/3 < 38/100 < c_e^(4) < 5/12 < 9/20 < c_e^(5) < 1/2`. -/
+/-- Strict ordering of the certified lower bounds across the lower `Q_3` edge k-hitting hierarchy:
+  `1/4 < 3/10 < LB(c_e^(3)) < 1/3 < 38/100 < LB(c_e^(4)) < 5/12 < 9/20 < LB(c_e^(5)) < 1/2`. -/
 theorem strict_edge_khitting_hierarchy :
     k3PiD < 4 * k3HitN ∧ 3 * k3PiD < 10 * k3HitN ∧ 3 * k3HitN < k3PiD ∧
     k4PiD < 3 * k4HitN ∧ 38 * k4PiD < 100 * k4HitN ∧ 12 * k4HitN < 5 * k4PiD ∧

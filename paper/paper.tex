@@ -53,12 +53,13 @@ c_e^{(3)}(Q_3) \le \frac{1}{3} < \frac{38}{100} < \frac{1{,}532{,}271}{4{,}000{,
 \frac{5}{12} < \frac{9}{20} < \frac{702{,}872{,}917}{1{,}536{,}000{,}000} &\le c_e^{(5)}(Q_3) \le c_e^{(6)}(Q_3) = \frac{1}{2},
 \end{align*}
 establishing unconditional strict separations $c_e^{(1)}(Q_3) < c_e^{(3)}(Q_3)$ (ruling out any $4$-coloring hitting every $Q_3$ in $\ge 3$ edges) and $c_e^{(3)}(Q_3) < c_e^{(4)}(Q_3)$ across the mod-$3$ threshold $1/3$.
-We further classify all four isomorphism classes of doubly-edge-punctured $3$-cubes $Q_3 \setminus \{e_1, e_2\}$: deleting two adjacent edges ($P_3$) strictly separates below $3/4$,
+We further establish exact bounds and the subcube-rigidity dichotomy for all four isomorphism classes of doubly-edge-punctured $3$-cubes $Q_3 \setminus \{e_1, e_2\}$: deleting two adjacent edges ($P_3$) strictly separates below $3/4$,
 \[
 \frac{2}{3} \le \pie(Q_3 \setminus P_3) \le \frac{23{,}356{,}387}{32{,}000{,}000} = 0.72988709375 < \frac{73}{100} < \frac{3}{4} \le \pie(Q_3),
 \]
 whereas antipodal, skew, and opposite-$C_4$ deletions satisfy $\pie \le 195{,}982{,}013/256{,}000{,}000 < 77/100$, $\pie \le 49{,}000{,}203/64{,}000{,}000 < 77/100$, and $\pie \le 4{,}955{,}601/6{,}400{,}000 < 78/100$.
-Every certificate yields an explicit all-$n$ finite-dimension envelope (for example, $\exe(Q_n, Q_3 \setminus P_3)/e(Q_n) < 3/4$ for all $n \ge 145$, and $3$-hitting density $> 1/4$ for all $n \ge 35$), verified by dual AST-audited zero-float pure-stdlib Python scripts (including verbatim exact \texttt{Fraction} global-to-local SOS identity audits) and a zero-dependency Lean~4.31.0 formalization.
+Every certificate yields an explicit all-$n$ finite-dimension envelope derived symbolically in Section~3 (for example, $\exe(Q_n, Q_3 \setminus P_3)/e(Q_n) < 3/4$ for all $n \ge 145$, and $3$-hitting density $> 1/4$ for all $n \ge 35$).
+The exhaustive $Q_4$ certificate evaluations and verbatim exact \texttt{Fraction} SOS checks are audited by dual AST-audited zero-float pure-stdlib Python scripts, while modular counting, the $27$-case $3$-coloring, Cholesky dot-product positivity, rational reductions, strict inequalities, and universal all-$n$ envelope monotonicity are formally proved in zero-dependency Lean~4.31.0.
 \end{abstract}
 
 \section{Introduction}
@@ -97,7 +98,7 @@ In particular, both $c_e^{(1)}(Q_3) < c_e^{(3)}(Q_3)$ (closing $61.22\%$ of $[1/
 Explicit all-$n$ finite-dimension envelopes~\eqref{eq:env4} prove $c_e^{(3)}(Q_n) > 1/4$ for $n \ge 35$, $c_e^{(4)}(Q_n) > 1/3$ for $n \ge 64$, and $c_e^{(5)}(Q_n) > 5/12$ for $n \ge 38$ (all sharp for the envelope~\eqref{eq:env4}; Table~\ref{tab:env}).
 \end{theorem}
 
-\begin{theorem}[Complete classification of doubly-edge-punctured $3$-cubes $Q_3 \setminus \{e_1, e_2\}$]\label{thm:doubly}
+\begin{theorem}[Bounds and rigidity dichotomy for all four doubly-edge-punctured $3$-cubes]\label{thm:doubly}
 Up to $B_3$-automorphism, deleting two edges from $Q_3$ yields exactly four $10$-edge graphs: adjacent edges ($Q_3 \setminus P_3$), antipodal parallel edges ($Q_3^{(-2,\mathrm{anti})}$), orthogonal skew edges ($Q_3^{(-2,\mathrm{skew})}$), and opposite edges of a $4$-cycle ($Q_3^{(-2,\mathrm{opp})}$).
 Their global edge Tur\'an densities in $Q_n$ satisfy
 \begin{align*}
@@ -160,43 +161,76 @@ For (b), the three path edges on $p$, three path edges on $q$, and four rungs $p
 
 \section{\texorpdfstring{$Q_4$}{Q\_4}-Lifted Three-Way Dichotomy and Exact Integer Certificates}
 
-Building on Razborov's flag-algebra calculus~\cite{razborov2007} and Baber's hypercube adaptation~\cite{baber2012}, we deploy the $Q_4$-lifted three-way edge flag-algebra dichotomy of~\cite{eriksson2026q3edge,eriksson2026puncturedq3} at integer Cholesky scale $S = 4{,}000$ ($D_3 := 48 S^2 = 768{,}000{,}000$, $D_4 := 384 S^2 = 6{,}144{,}000{,}000$).
-Each certificate stores exact integer Cholesky factors $L_{01} \in \Z^{2 \times r_{01}}$, $L_{12}^{(t)} \in \Z^{8 \times r_{12}^{(t)}}$ ($t \in \{0,1\}$), $L_{02} \in \Z^{10 \times r_{02}}$ (on the $10$ swap-symmetry classes of $Q_2$ edge masks), and $L_{23}^{(\tau)} \in \Z^{n_\tau \times r_\tau}$ supported exclusively on a sparse active set $A$ of $10$--$12$ tight $Q_3$-orbits ($\tau \in \{0,1,3,5,7,15\}$, the $6$ canonical $B_2$-orbits of $Q_2$ edge subsets), reconstructing exact integer PSD Gram matrices $Q = L L^\top$ and exact integer $\mathrm{Stab}_{B_2}(\tau)$-symmetrized blocks $Q_{23,\mathrm{sym}}^{(\tau)} := \frac{16}{|\mathrm{Stab}_{B_2}(\tau)|}\sum_{g \in \mathrm{Stab}_{B_2}(\tau)} P_g^\top Q_{23}^{(\tau)} P_g$ (noting $|\mathrm{Stab}_{B_2}(\tau)| \mid 16$).
+Building on Razborov's flag-algebra calculus~\cite{razborov2007} and Baber's hypercube adaptation~\cite{baber2012}, we deploy a self-contained $Q_4$-lifted three-way edge flag-algebra dichotomy (following~\cite{eriksson2026q3edge,eriksson2026puncturedq3}) at integer Cholesky scale $S = 4{,}000$ ($D_3 := 48 S^2 = 768{,}000{,}000$, $D_4 := 384 S^2 = 6{,}144{,}000{,}000$).
+Each certificate stores exact integer Cholesky factors:
+$L_{01} \in \Z^{2 \times r_{01}}$,
+$L_{12}^{(t)} \in \Z^{8 \times r_{12}^{(t)}}$ ($t \in \{0,1\}$),
+$L_{02} \in \Z^{10 \times r_{02}}$ indexed by the $10$ swap-symmetry classes of $4$-bit edge masks on a vertex-rooted $Q_2$-face modulo swapping its two incident directions ($4$ swap-fixed masks plus $(16-4)/2 = 6$ swapped pairs),
+and $L_{23}^{(\tau)} \in \Z^{n_\tau \times r_\tau}$ supported on a sparse active set $A$ of $10$--$12$ tight $Q_3$-orbits ($\tau \in \{0,1,3,5,7,15\}$, the $6$ canonical $B_2$-orbits of $Q_2$ edge subsets).
+From these factors we form exact integer PSD Gram matrices $Q = L L^\top$ and $\mathrm{Stab}_{B_2}(\tau)$-invariant blocks
+\[
+Q_{23,\mathrm{sym}}^{(\tau)} := \frac{16}{|\mathrm{Stab}_{B_2}(\tau)|}\sum_{g \in \mathrm{Stab}_{B_2}(\tau)} P_g^\top Q_{23}^{(\tau)} P_g,
+\]
+where $|B_2| = 8$ so $|\mathrm{Stab}_{B_2}(\tau)| \mid 8 \mid 16$; choosing numerator $16 = 2|B_2|$ ensures exact integer entries while cancelling the factor of $2$ between ordered and unordered adjacent $Q_3$-pairs in Proposition~\ref{prop:sos}.
 
-For each admissible $Q_3$-orbit $o$, define its $Q_3$-level score
+For each admissible $Q_3$-orbit $o$, define its $Q_3$-level integer score
 \[
 q_3(o) := 4 S^2 |E(o)| + \sum_{g \in B_3} \bigl(Q_{12}^{(t_g)}[f_1^g, f_2^g] + Q_{01}[a_g, b_g]\bigr).
 \]
-For every admissible $Q_4$-subcube $H$, letting $k_A(H) \in \{0,\dots,8\}$ count its $Q_3$-facets in $A$, its $Q_4$-level local score is
+For every admissible $Q_4$-subcube $H$, letting $k_A(H) \in \{0,\dots,8\}$ count its $Q_3$-facets in $A$, define its $Q_4$-level local score
 \begin{align*}
 F_4(H) :={}& \sum_{F \text{ facet of } H} q_3(\mathrm{orb}(F))
  + \sum_{(F_1, F_2) \text{ adj.}} Q_{23,\mathrm{sym}}^{(\tau)}[F_1, F_2]\,\mathbf{1}_{F_1, F_2 \in A}\\
 &+ 8 \sum_{(R_1, R_2) \text{ disj. } Q_2 \text{ at } v \in H} Q_{02}[\bar{R}_1, \bar{R}_2],
 \end{align*}
-where the adjacent-facet sum ranges over all $24$ unordered pairs of adjacent $Q_3$-facets of $H$ and the $(0,2)$ sum ranges over all $48$ vertex-rooted unordered pairs of coordinate-disjoint $Q_2$-faces in $H$.
-Because $Q_{23,\mathrm{sym}}$ vanishes whenever $F_1 \notin A$ or $F_2 \notin A$ and every entry of $Q_{02}$ satisfies $Q_{02}[i,j] \le d_{02}^{\max} := \max_r Q_{02}[r,r]$ (by Cauchy--Schwarz), bounding $F_4(H)$ over all admissible $Q_4$-subcubes partitions exhaustively into three finite cases:
+where the adjacent-facet sum ranges over all $24$ unordered pairs of adjacent $Q_3$-facets of $H$ and the $(0,2)$ sum ranges over all $48$ vertex-rooted unordered pairs of coordinate-disjoint $Q_2$-faces in $H$ ($16$ vertices $\times 3$ complementary pairs of directions).
+Because $Q_{23,\mathrm{sym}}$ vanishes whenever $F_1 \notin A$ or $F_2 \notin A$ and every entry of $Q_{02}$ satisfies $Q_{02}[i,j] \le d_{02}^{\max} := \max_r Q_{02}[r,r]$ (by Cauchy--Schwarz for PSD $Q_{02}$), maximizing $F_4(H)$ over all admissible $Q_4$-subcubes partitions exhaustively into three finite cases (as any two non-opposite facets of $Q_4$ are adjacent):
 \begin{itemize}[leftmargin=1.6em, itemsep=2pt]
 \item \textbf{Case 2a ($k_A(H) \le 1$):} Zero $(2,3)$ contribution, bounded directly by $\max\bigl(\max_{o \in A} q_3(o) + 7 \max_{o \notin A} q_3(o),\, 8 \max_{o \notin A} q_3(o)\bigr) + 384\,d_{02}^{\max}$.
 \item \textbf{Case 2b ($k_A(H) = 2$ on opposite $Q_3$-facets):} Zero $(2,3)$ contribution; every opposite pair of $A$-facets and all compatible non-$A$ side facets are exhaustively enumerated (up to $45{,}993$ valid profiles).
-\item \textbf{Case 1 ($\ge 1$ pair of adjacent $A$-facets):} Every canonical unordered adjacent $A$-pair $(P = 201\text{--}343)$ is extended across all $2^{12}$ bit assignments to the remaining $12$ edges of $Q_4$ (up to $1{,}209{,}414$ valid $Q_4$ subgraphs), evaluating $F_4(H)$ exactly in integer arithmetic.
+\item \textbf{Case 1 ($\ge 1$ pair of adjacent $A$-facets):} Every canonical $\mathrm{Stab}_{B_2}(\tau)$-orbit of unordered adjacent $A$-pairs glued along a shared $Q_2$-face $\tau$ ($P = 201$--$343$ canonical pairs) is extended across all $2^{12}$ bit assignments to the remaining $12$ edges of $Q_4$ (up to $1{,}209{,}414$ admissible $Q_4$ subgraphs), evaluating $F_4(H)$ exactly in integer arithmetic.
 \end{itemize}
-Globally on $Q_n$ ($n \ge 4$), the exact global-to-local SOS identity
+
+\begin{proposition}[Symbolic global-to-local SOS identity and universal all-$n$ envelope]\label{prop:sos}
+Let $n \ge 4$, $N_d(n) := \binom{n}{d} 2^{n-d}$, and let $G \subseteq Q_n$ be any admissible subgraph.
+Define the four nonnegative global SOS forms
+\begin{align*}
+G_{01} &:= \frac{1}{2^n n(n-1) S^2}\sum_{v \in V(Q_n)} u_{01}(v)^\top Q_{01} u_{01}(v) \ge 0,\\
+G_{12} &:= \frac{1}{2^n n(n-1)(n-2) S^2}\sum_{v \in V(Q_n)}\sum_{i \in [n]} u_{12}(v,i)^\top Q_{12}^{(t_{v,i})} u_{12}(v,i) \ge 0,\\
+G_{02} &:= \frac{1}{2^n \binom{n}{2}\binom{n-2}{2} S^2}\sum_{v \in V(Q_n)} u_{02}(v)^\top Q_{02} u_{02}(v) \ge 0,\\
+G_{23} &:= \frac{1}{N_2(n)(n-2)(n-3)\cdot 16 S^2}\sum_{R \in \mathcal{Q}_2(Q_n)} u_{23}(R)^\top Q_{23,\mathrm{sym}}^{(\tau_R)} u_{23}(R) \ge 0,
+\end{align*}
+where $u_{01}(v) \in \Z^2$ counts the $n$ incident edges of $v$ by membership in $G$, $u_{12}(v,i) \in \Z^8$ counts the $n-1$ $Q_2$-extensions $j \neq i$ of oriented edge $(v, v \oplus e_i)$ by their $3$-bit remaining edge mask, $u_{02}(v) \in \Z^{10}$ counts the $\binom{n}{2}$ $Q_2$-faces rooted at $v$ by swap class, and $u_{23}(R) \in \Z^{n_{\tau_R}}$ counts the $n-2$ $Q_3$-extensions of $R$ that belong to $A$ (mapped canonically to $\tau_R$).
+Then the exact global-to-local SOS identity
 \begin{equation}\label{eq:sos}
 \frac{|E(G)|}{e(Q_n)} + G_{01} + G_{12} + G_{02} + G_{23}
 \;=\; \frac{1}{N_4(n)\,D_4}\sum_{H \in \mathcal{Q}_4(Q_n)} F_4(H) + E_{01} + E_{12} + E_{02}^{(1)} + E_{02}^{(2)} + E_{23}
 \end{equation}
-holds identically (with $G_\bullet \ge 0$). Defining the exact matrix diagonal maxima
+holds identically for all $n \ge 4$, where $E_{01}, E_{12}, E_{02}^{(2)}, E_{23}$ are the diagonal ($i=j$, $j=k$, $A=B$, $F_1=F_2$) sums and $E_{02}^{(1)}$ is the overlap-$1$ ($|A \cap B| = 1$) sum in the expansions of $G_{01}, G_{12}, G_{02}, G_{23}$.
+In particular, defining the four exact matrix diagonal maxima
 \begin{align*}
 d_{01}^{\max} &:= \max_i Q_{01}[i,i], &
 d_{12}^{\max} &:= \max_{t,f} Q_{12}^{(t)}[f,f],\\
-d_{23}^{\max} &:= \max_{\tau, i} Q_{23,\mathrm{sym}}^{(\tau)}[i,i], &
+d_{23}^{\max} &:= \max_{\tau,i} Q_{23,\mathrm{sym}}^{(\tau)}[i,i], &
 d_{02}^{\max} &:= \max_r Q_{02}[r,r],
 \end{align*}
-and bounding the diagonal and overlap remainders directly gives the universal all-$n$ envelope ($n \ge 4$):
+and setting $M_{\mathrm{tot}} := \max_H F_4(H)$ yields the universal all-$n$ envelope ($n \ge 4$):
 \begin{equation}\label{eq:env4}
 \frac{|E(G)|}{e(Q_n)} \;\le\; L + \frac{C_1}{n-1} + \frac{C_2}{n-2} + \frac{C_3}{n-3} + \frac{C_4}{(n-2)(n-3)},
 \end{equation}
 where $L = M_{\mathrm{tot}}/D_4$, $C_1 = d_{01}^{\max}/S^2$, $C_2 = d_{12}^{\max}/S^2$, $C_3 = d_{23}^{\max}/(16 S^2) + 4 d_{02}^{\max}/S^2$, and $C_4 = 2 d_{02}^{\max}/S^2$ (Tables~\ref{tab:c32}--\ref{tab:env}).
+\end{proposition}
+
+\begin{proof}
+Each edge of $Q_n$ belongs to the same number of $Q_3$- and $Q_4$-subcubes, so $\frac{|E(G)|}{e(Q_n)} = \frac{1}{N_4(n) D_4} \sum_{H \in \mathcal{Q}_4} \sum_{F \subset H} 4 S^2 |E(F)|$ (since $8 \cdot 4 S^2 \cdot 12 = 384 S^2 = D_4$).
+Expanding the four global quadratic forms:
+(i)~In $G_{01}$, each ordered pair $(v, i, j)$ ($i \neq j$) lies in $n-2$ subcubes $Q_3$, and $N_3(n)\cdot 48 = 2^n n(n-1)(n-2)$, matching the $Q_{01}$ term of $\frac{1}{N_3(n) D_3}\sum_{F \in \mathcal{Q}_3} q_3(F) = \frac{1}{N_4(n) D_4}\sum_{H \in \mathcal{Q}_4} \sum_{F \subset H} q_3(F)$; the $2^n n$ diagonal terms ($i=j$) give $E_{01} \le \frac{2^n n\, d_{01}^{\max}}{2^n n(n-1) S^2} = \frac{d_{01}^{\max}}{(n-1)S^2}$.
+(ii)~In $G_{12}$, each ordered triple $(v, i, j, k)$ ($j \neq k$ distinct from $i$) determines a unique $Q_3$ with $N_3(n)\cdot 48 = 2^n n(n-1)(n-2)$, matching $Q_{12}$; the $2^n n(n-1)$ diagonal terms ($j=k$) give $E_{12} \le \frac{d_{12}^{\max}}{(n-2)S^2}$.
+(iii)~In $G_{02}$, each ordered disjoint pair $(A, B) \in \binom{[n]}{2}^2$ ($A \cap B = \emptyset$) at $v$ spans a unique $Q_4$, so each of the $48$ unordered disjoint pairs per $Q_4$ appears twice and receives coefficient $\frac{2}{2^n \binom{n}{2}\binom{n-2}{2} S^2} = \frac{8}{N_4(n)\cdot 384 S^2} = \frac{8}{N_4(n) D_4}$, matching $8\sum Q_{02}$ in $F_4(H)$.
+The $2^n n(n-1)(n-2)$ overlap-$1$ pairs ($|A \cap B| = 1$) satisfy $Q_{02}[i,j] \le d_{02}^{\max}$ by Cauchy--Schwarz, yielding $E_{02}^{(1)} \le \frac{n(n-1)(n-2) d_{02}^{\max}}{\binom{n}{2}\binom{n-2}{2} S^2} = \frac{4 d_{02}^{\max}}{(n-3)S^2}$, while the $2^n \binom{n}{2}$ diagonal pairs ($A=B$) yield $E_{02}^{(2)} \le \frac{d_{02}^{\max}}{\binom{n-2}{2} S^2} = \frac{2 d_{02}^{\max}}{(n-2)(n-3)S^2}$.
+(iv)~In $G_{23}$, $\mathrm{Stab}_{B_2}(\tau_R)$-invariance makes each summand independent of the canonical map of $R$. Every unordered adjacent pair of $Q_3$-facets sharing $R$ inside a $Q_4$ appears twice in $u_{23}(R)^\top Q_{23,\mathrm{sym}}^{(\tau_R)} u_{23}(R)$; because $N_2(n)(n-2)(n-3) = 48 N_4(n)$, its coefficient is $\frac{2}{48 N_4(n)\cdot 16 S^2} = \frac{1}{N_4(n)\cdot 384 S^2} = \frac{1}{N_4(n) D_4}$, matching $Q_{23,\mathrm{sym}}$ in $F_4(H)$, while the $N_2(n)(n-2)$ diagonal terms ($F_1=F_2$) yield $E_{23} \le \frac{d_{23}^{\max}}{16(n-3)S^2}$.
+Dropping $G_{01}+G_{12}+G_{02}+G_{23} \ge 0$ and replacing $F_4(H)$ by $M_{\mathrm{tot}}$ proves~\eqref{eq:env4}.
+\end{proof}
 
 \begin{table}[t]
 \centering
