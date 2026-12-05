@@ -493,7 +493,7 @@ def main() -> None:
     assert Fraction(2, 3) < p_adj < Fraction(73, 100) < Fraction(3, 4)
     assert Fraction(2, 3) < p_anti < Fraction(77, 100)
     assert Fraction(2, 3) < p_skew < Fraction(77, 100)
-    assert Fraction(2, 3) < p_opp < Fraction(78, 100)
+    assert Fraction(1, 2) < p_opp < Fraction(78, 100)
     elapsed_ms = (time.monotonic_ns() - start_ns) // 1_000_000
     print(f"[5/5] PASS: Complete lower Q_3 edge k-hitting & doubly-punctured ordering verified ({elapsed_ms} ms total)")
 

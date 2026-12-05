@@ -10,7 +10,7 @@ Seven compact $Q_4$-lifted exact integer Cholesky flag-algebra certificates (`21
   - $2/3 \le \pi_e(Q_3 \setminus P_3) \le 23{,}356{,}387 / 32{,}000{,}000 = 0.7298871 < 73/100 < 3/4 \le \pi_e(Q_3)$ ($< 3/4$ for $n \ge 145$),
   - $2/3 \le \pi_e(Q_3^{(-2,\mathrm{anti})}) \le 195{,}982{,}013 / 256{,}000{,}000 < 77/100$ ($< 5/6$ for $n \ge 19$),
   - $2/3 \le \pi_e(Q_3^{(-2,\mathrm{skew})}) \le 49{,}000{,}203 / 64{,}000{,}000 < 77/100$ ($< 5/6$ for $n \ge 19$),
-  - $2/3 \le \pi_e(Q_3^{(-2,\mathrm{opp})}) \le 4{,}955{,}601 / 6{,}400{,}000 < 78/100$ ($< 5/6$ for $n \ge 28$).
+  - $1/2 \le \pi_e(Q_3^{(-2,\mathrm{opp})}) \le 4{,}955{,}601 / 6{,}400{,}000 < 78/100$ ($< 5/6$ for $n \ge 28$; subcube-embedded lower bound $2/3$).
 
 ## Quick Verification
 

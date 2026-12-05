@@ -164,12 +164,12 @@ theorem strict_edge_khitting_hierarchy :
     5 * k5PiD < 12 * k5HitN ∧ 9 * k5PiD < 20 * k5HitN ∧ 2 * k5HitN < k5PiD := by decide
 
 /-- Complete doubly-edge-punctured `Q_3` bounds including strict `3/4` separation for `Q_3 \ P_3`:
-  `2/3 < p_adj < 73/100 < 3/4`, `2/3 < p_anti < 77/100`, `2/3 < p_skew < 77/100`, `2/3 < p_opp < 78/100`. -/
+  `2/3 < p_adj < 73/100 < 3/4`, `2/3 < p_anti < 77/100`, `2/3 < p_skew < 77/100`, `1/2 < p_opp < 78/100`. -/
 theorem doubly_edge_punctured_bounds :
     2 * adjPiD < 3 * adjPiN ∧ 100 * adjPiN < 73 * adjPiD ∧ 4 * adjPiN < 3 * adjPiD ∧
     2 * antiPiD < 3 * antiPiN ∧ 100 * antiPiN < 77 * antiPiD ∧
     2 * skewPiD < 3 * skewPiN ∧ 100 * skewPiN < 77 * skewPiD ∧
-    2 * oppPiD < 3 * oppPiN ∧ 100 * oppPiN < 78 * oppPiD := by decide
+    oppPiD < 2 * oppPiN ∧ 100 * oppPiN < 78 * oppPiD := by decide
 
 /-! ## 4. Universal All-`n` 4-Term Envelopes & All Seven Sharp Dimension Crossovers -/
 

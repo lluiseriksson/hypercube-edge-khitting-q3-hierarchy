@@ -104,7 +104,7 @@ Their global edge Tur\'an densities in $Q_n$ satisfy
 \frac{2}{3} \;\le\; \pie(Q_3 \setminus P_3) &\;\le\; \frac{23{,}356{,}387}{32{,}000{,}000} = 0.72988709375 \;<\; \frac{73}{100} \;<\; \frac{3}{4} \;\le\; \pie(Q_3),\\
 \frac{2}{3} \;\le\; \pie\bigl(Q_3^{(-2,\mathrm{anti})}\bigr) &\;\le\; \frac{195{,}982{,}013}{256{,}000{,}000} = 0.76555473828125 \;<\; \frac{77}{100},\\
 \frac{2}{3} \;\le\; \pie\bigl(Q_3^{(-2,\mathrm{skew})}\bigr) &\;\le\; \frac{49{,}000{,}203}{64{,}000{,}000} = 0.765628171875 \;<\; \frac{77}{100},\\
-\frac{2}{3} \;\le\; \pie\bigl(Q_3^{(-2,\mathrm{opp})}\bigr) &\;\le\; \frac{4{,}955{,}601}{6{,}400{,}000} = 0.77431265625 \;<\; \frac{78}{100}.
+\frac{1}{2} \;\le\; \pie\bigl(Q_3^{(-2,\mathrm{opp})}\bigr) &\;\le\; \frac{4{,}955{,}601}{6{,}400{,}000} = 0.77431265625 \;<\; \frac{78}{100}.
 \end{align*}
 In particular, $Q_3 \setminus P_3$ separates strictly below $\pie(Q_3) \ge 3/4$ (and already satisfies $\exe(Q_n, Q_3 \setminus P_3)/e(Q_n) < 3/4$ for every finite dimension $n \ge 145$, sharp for the envelope~\eqref{eq:env4} at $n = 144$), while the other three beat $Q_3$-averaging $5/6$ for all $n \ge 19$, $n \ge 19$, and $n \ge 28$ respectively (Table~\ref{tab:env}).
 \end{theorem}
@@ -120,7 +120,7 @@ In particular, $Q_3 \setminus P_3$ separates strictly below $\pie(Q_3) \ge 3/4$ 
 
 \section{Modular Edge-Layer Constructions and Rigidity of \texorpdfstring{$Q_3 \setminus \{e_1, e_2\}$}{Q\_3 \textbackslash{} \{e\_1, e\_2\}}}
 
-\begin{proposition}[Modular edge layers and global $2/3$ lower bound]\label{prop:layers}
+\begin{proposition}[Modular edge layers and global lower bounds]\label{prop:layers}
 For every $n \ge 3$:
 \begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=2pt]
 \item \textbf{Mod-$3$ edge layers ($c_e^{(3)}(Q_3) \le 1/3$):}
@@ -129,31 +129,33 @@ In any $Q_3$-subcube of base vertex weight $w$, the $12$ edges split into $3$ ed
 Thus every $E_{n,r}^{(3)}$ hits every $Q_3$ in $3$, $6$, or $3$ edges ($\ge 3$), giving $c_e^{(3)}(Q_3) \le 1/3$ by three-way pigeonhole.
 \item \textbf{Mod-$2$ edge layers ($c_e^{(6)}(Q_3) = 1/2$):}
 Each parity edge class $E_{n,r}^{(2)} = \{uv : \min(|u|_1, |v|_1) \equiv r \pmod 2\}$ hits every $Q_3$ in either $3 + 3 = 6$ or $6$ edges, proving $c_e^{(4)}(Q_3) \le c_e^{(5)}(Q_3) \le c_e^{(6)}(Q_3) \le 1/2$, while $Q_3$-averaging yields $c_e^{(6)}(Q_3) \ge 6/12 = 1/2$.
-\item \textbf{Global $2/3$ lower bounds for all four $Q_3 \setminus \{e_1, e_2\}$:}
+Moreover, in any $C_4$-face of base weight $w$, two edges lie at level $w$ and two at level $w+1$, so each $E_{n,r}^{(2)}$ is globally $C_4$-free of density $1/2$.
+\item \textbf{Global lower bounds for all four $Q_3 \setminus \{e_1, e_2\}$:}
 For $Q_3 \setminus P_3$, under the simple $3$-edge-coloring $\chi(e) = (l(e) - r(e)) \pmod 3$~\cite{goldwasser2018,eriksson2026puncturedq3} (where $l(e)$ and $r(e)$ count $1$-bits strictly left and right of the edge's direction coordinate), every color class contains a $2$-matching in every $Q_3$-subcube (verified exhaustively across all $27$ cases); deleting the smallest color class leaves a $(Q_3 \setminus v)$-free subgraph of density $\ge 2/3$, which is globally $(Q_3 \setminus P_3)$-free because $Q_3 \setminus v \subset Q_3 \setminus P_3$.
-For the three rigid $10$-edge graphs $Q_3^{(-2,\mathrm{anti})}$, $Q_3^{(-2,\mathrm{skew})}$, and $Q_3^{(-2,\mathrm{opp})}$, deleting the smallest mod-$3$ edge layer $E_{n,r}^{(3)}$ of part~(a) leaves a subgraph of density $\ge 2/3$ with at most $12 - 3 = 9$ edges in every $Q_3$-subcube; by Proposition~\ref{prop:rigid}(a), every global copy of any of these three graphs spans a unique $Q_3$-subcube and has $10$ edges, so all three are avoided globally.
+For the two rigid $10$-edge graphs $Q_3^{(-2,\mathrm{anti})}$ and $Q_3^{(-2,\mathrm{skew})}$, deleting the smallest mod-$3$ edge layer $E_{n,r}^{(3)}$ of part~(a) leaves a subgraph of density $\ge 2/3$ with at most $12 - 3 = 9$ edges in every $Q_3$-subcube; by Proposition~\ref{prop:rigid}(a), every global copy of either graph spans a unique $Q_3$-subcube and has $10$ edges, so both are avoided globally.
+For $Q_3^{(-2,\mathrm{opp})} \cong P_4 \square K_2$, the same mod-$3$ deletion shows its \emph{subcube-embedded} edge Tur\'an density is $\ge 2/3$, while globally $C_4 \subset Q_3^{(-2,\mathrm{opp})}$ and the $C_4$-free parity layer $E_{n,0}^{(2)}$ of part~(b) yield $\pie(Q_3^{(-2,\mathrm{opp})}) \ge \pie(C_4) \ge 1/2$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proposition}[Subcube rigidity and global monotonicity for $Q_3 \setminus \{e_1, e_2\}$]\label{prop:rigid}
 In $Q_n$ ($n \ge 3$):
 \begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=2pt]
-\item Every subgraph copy of $Q_3^{(-2,\mathrm{opp})}$, $Q_3^{(-2,\mathrm{anti})}$, or $Q_3^{(-2,\mathrm{skew})}$ in $Q_n$ spans a unique $Q_3$-subcube.
-\item For $Q_3 \setminus P_3$ (which has a degree-$1$ pendant vertex), any global $(Q_3 \setminus P_3)$-free subgraph $G \subseteq Q_n$ contains no $Q_3 \setminus P_3$ inside any $Q_3$-subcube; hence our local $Q_4$-lifted upper bound holds for global subgraph copies, while $Q_3 \setminus v \subset Q_3 \setminus P_3$ yields the global lower bound $\pie(Q_3 \setminus P_3) \ge \pie(Q_3 \setminus v) \ge 2/3$.
+\item Every subgraph copy of $Q_3^{(-2,\mathrm{anti})}$ or $Q_3^{(-2,\mathrm{skew})}$ in $Q_n$ spans a unique $Q_3$-subcube.
+\item Neither $Q_3 \setminus P_3$ (which has a degree-$1$ pendant vertex) nor $Q_3^{(-2,\mathrm{opp})} \cong P_4 \square K_2$ is subcube-rigid for $n \ge 4$: in $Q_4$, the eight vertices $p = (1000,\allowbreak 1100,\allowbreak 0100,\allowbreak 0110)$ and $q = (1001,\allowbreak 1101,\allowbreak 0101,\allowbreak 0111)$ span all four coordinates as a copy of $Q_3^{(-2,\mathrm{opp})}$ inside $Q_4 \setminus E_{4,0}^{(3)}$.
+Nevertheless, for either $H \in \{Q_3 \setminus P_3,\, Q_3^{(-2,\mathrm{opp})}\}$, any global $H$-free subgraph $G \subseteq Q_n$ avoids $H$ inside every $Q_3$-subcube, so our local $Q_4$-lifted upper bounds hold globally by subcube inclusion.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
 Write binary vertex labels as $x_2 x_1 x_0 \in \{0,1\}^3$.
 For (a), recall that in $Q_n$ every $C_4$ spans a unique $Q_2$-face and two $C_4$'s sharing an edge span a unique $Q_3$.
-In $Q_3^{(-2,\mathrm{opp})}$ (missing $\{000\text{-}001, 010\text{-}011\}$), the intact faces $\{x_0=0\}$ ($000\text{-}010\text{-}110\text{-}100$) and $\{x_0=1\}$ ($001\text{-}011\text{-}111\text{-}101$) are connected by the intact face $\{x_2=1\}$ ($100\text{-}101\text{-}111\text{-}110$), sharing edges $100\text{-}110$ and $101\text{-}111$ and fixing all $8$ vertices in a unique $Q_3$.
-In $Q_3^{(-2,\mathrm{anti})}$ (missing $\{000\text{-}001, 110\text{-}111\}$), the two intact faces $\{x_0=0\}$ and $\{x_0=1\}$ are vertex-disjoint and connected by the two edges $010\text{-}011$ and $100\text{-}101$.
+In $Q_3^{(-2,\mathrm{anti})}$ (missing edges $000\text{-}001$ and $110\text{-}111$), the two intact faces $\{x_0=0\}$ ($000\text{-}010\text{-}110\text{-}100$) and $\{x_0=1\}$ ($001\text{-}011\text{-}111\text{-}101$) are vertex-disjoint and joined by $010\text{-}011$ and $100\text{-}101$.
 Let $\{a, b\}$ be the two coordinates spanned by $\{x_0=0\}$; then $010$ and $100$ are antipodal in $\{x_0=0\}$, so they differ in $\{a, b\}$.
 Neither $010\text{-}011$ nor $100\text{-}101$ can flip $a$ or $b$ (which would land inside $\{x_0=0\}$, contradicting vertex distinctness).
 If they flipped distinct coordinates $d_1 \neq d_2$ outside $\{a, b\}$, then $011$ and $101$ would differ in $\{a, b, d_1, d_2\}$ ($d_H(011, 101) = 4$), contradicting that $011$ and $101$ are antipodal in the intact $C_4$-face $\{x_0=1\}$ ($d_H = 2$).
 Hence $d_1 = d_2 = c \notin \{a, b\}$, so $011 \oplus 101 = e_a \oplus e_b$ forces $\{x_0=1\}$ to span $\{a, b\}$ as well, placing all $8$ vertices in the unique $Q_3$ spanned by $\{a, b, c\}$.
 In $Q_3^{(-2,\mathrm{skew})}$ (missing $\{000\text{-}001, 010\text{-}110\}$), the faces $\{x_2=1\}$ ($100\text{-}110\text{-}111\text{-}101$) and $\{x_0=1\}$ ($001\text{-}011\text{-}111\text{-}101$) share edge $101\text{-}111$, fixing a unique $Q_3$-subcube $C$ containing six vertices including $100$ and $011$ at Hamming distance $3$; the remaining two vertices $000$ and $010$ form a length-$3$ path $100\text{-}000\text{-}010\text{-}011$, and every geodesic of length $3$ between vertices at Hamming distance $3$ in $Q_n$ uses only the three coordinates where they differ, forcing $000, 010 \in V(C)$.
-Part (b) is immediate by subgraph monotonicity ($Q_3 \setminus v \subset Q_3 \setminus P_3$) and inclusion of subcube copies inside global copies.
+For (b), the three path edges on $p$, three path edges on $q$, and four rungs $p_i q_i$ give $10$ edges of $Q_4$ isomorphic to $P_4 \square K_2$ whose vertex weights lie in $\{1,2,3\}$ (hence every edge has minimum endpoint weight in $\{1,2\}$, avoiding $E_{4,0}^{(3)}$); global validity of the $Q_4$-lifted upper bounds follows from inclusion of subcube copies inside global copies.
 \end{proof}
 
 \section{\texorpdfstring{$Q_4$}{Q\_4}-Lifted Three-Way Dichotomy and Exact Integer Certificates}
@@ -252,7 +254,7 @@ The script \nolinkurl{verify/verify_cross_and_invariance.py} independently verif
 
 \item \textbf{Zero-dependency Lean~4.31.0 formalization.}\\
 The module \nolinkurl{lean/Q3EdgeKHit/HierarchyAndEnvelopes.lean} compiles under Lean~4.31.0 with zero external dependencies, zero \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}, and standard axioms only.
-It formally proves the modular edge-layer counting theorems on $\mathbb{N}$ (\nolinkurl{mod3_hits_every_q3_at_least_three}, \nolinkurl{mod2_hits_every_q3_exact_six}), three-way pigeonhole, the $27$-case simple $3$-coloring $2$-matching theorem (theorem \texttt{simple3Color\_all27\_two\_matching}), exact PSD integer Cholesky positivity (\nolinkurl{dotInt_self_nonneg}), all exact rational reductions and strict ordering inequalities, and universal all-$n$ $4$-term envelope monotonicity (\nolinkurl{env4_strict_below_of_step}) establishing all seven sharp envelope crossovers of Table~\ref{tab:env}.
+It formally proves modular edge-layer counts on $\mathbb{N}$ (\texttt{\small mod3\_\allowbreak hits\_\allowbreak every\_\allowbreak q3\_\allowbreak at\_\allowbreak least\_\allowbreak three} and \texttt{\small mod2\_\allowbreak hits\_\allowbreak every\_\allowbreak q3\_\allowbreak exact\_\allowbreak six}), three-way pigeonhole, the $27$-case $3$-coloring theorem (\texttt{\small simple3Color\_\allowbreak all27\_\allowbreak two\_\allowbreak matching}), integer Cholesky PSD positivity (\texttt{\small dotInt\_\allowbreak self\_\allowbreak nonneg}), all rational reductions and strict inequalities, and universal all-$n$ $4$-term envelope monotonicity (\texttt{\small env4\_\allowbreak strict\_\allowbreak below\_\allowbreak of\_\allowbreak step}) establishing all seven sharp crossovers of Table~\ref{tab:env}.
 \end{enumerate}
 
 For transparency of scope: exhaustive Case-1/Case-2b $Q_4$ dichotomy scans execute in Layer~1, while Burnside orbit counts, $\mathrm{Stab}_{B_2}$-invariance, and verbatim exact \texttt{Fraction} global-to-local SOS identity audits execute in Layer~2, and modular counting, $27$-case $3$-coloring, Cholesky positivity, rational reductions, and universal all-$n$ crossover monotonicity are formally proved in Layer~3 (Lean~4).
