@@ -76,20 +76,6 @@ def cycle_count(perm):
     return cycles
 
 
-def simple_3color_deleted_edges(n: int, target_col: int = 0):
-    """Deleted edge set D of chi(e) = (l(e) - r(e)) mod 3 == target_col in Q_n (guaranteed Q_3\\v-free)."""
-    del_edges = []
-    for u in range(1 << n):
-        for d in range(n):
-            if (u >> d) & 1:
-                continue
-            l_val = (u & ((1 << d) - 1)).bit_count()
-            r_val = (u >> (d + 1)).bit_count()
-            if (l_val - r_val) % 3 == target_col:
-                del_edges.append((u, u ^ (1 << d)))
-    return del_edges
-
-
 def mod2_edge_layer_deleted(n: int, target_par: int = 0):
     """Deleted edge set D of mod-2 edge layer (|u|_1 % 2 == target_par for u < v): leaves exactly 6 edges in every Q_3."""
     del_edges = []
@@ -233,10 +219,6 @@ def main() -> None:
                 ]
             pairs_02.append((q2e(v, a, b), q2e(v, c, d)))
 
-    q3m_masks = [sum(1 << ei for ei, (u, v) in enumerate(edges3) if u != w and v != w) for w in range(8)]
-    is_good_v = [all((m & req) != req for req in q3m_masks) for m in range(4096)]
-    is_good_e = [m.bit_count() <= 10 for m in range(4096)]
-
     # Test sets: Q_4 & Q_5 from mod-2 edge layer (exact 6 edges per Q_3, admissible for all 7 modes) + asymmetric Q_5
     w_q4 = mod2_edge_layer_deleted(4, 0)
     w_q5 = mod2_edge_layer_deleted(5, 0)
@@ -314,13 +296,22 @@ def main() -> None:
             q3_int[oid] = v
 
         fn = cert["finite_n_raw"]
+        d02_max = max(Q02[i][i] for i in range(10))
+        assert d02_max == fn["d02_max"]
+        for i in range(10):
+            for j in range(10):
+                assert 2 * Q02[i][j] <= Q02[i][i] + Q02[j][j] <= 2 * d02_max
+        assert max(Q01[i][i] for i in range(2)) == fn["d01_max"]
+        assert max(max(Q12[t][f][f] for f in range(8)) for t in (0, 1)) == fn["d12_max"]
+        d23_chk = max((Q23_sym[t][i][i] for t in q2_types for i in range(len(Q23_sym[t]))), default=0)
+        assert d23_chk == fn["d23_max"]
         C01 = Fraction(fn["d01_max"], S * S)
         C12 = Fraction(fn["d12_max"], S * S)
         C23 = Fraction(fn["d23_max"], 16 * S * S)
         C02_ov1 = Fraction(4 * fn["d02_max"], S * S)
         C02_dg = Fraction(2 * fn["d02_max"], S * S)
 
-        for tag, n, hit_edges in [("Q4_3col", 4, w_q4), ("Q5_3col", 5, w_q5), ("Q5_asym", 5, w_q5_asym)]:
+        for tag, n, hit_edges in [("Q4_mod2", 4, w_q4), ("Q5_mod2", 5, w_q5), ("Q5_asym", 5, w_q5_asym)]:
             hit_set = {(min(u, v), max(u, v)) for u, v in hit_edges}
             def has_e(u, v):
                 return 0 if ((u, v) if u < v else (v, u)) in hit_set else 1

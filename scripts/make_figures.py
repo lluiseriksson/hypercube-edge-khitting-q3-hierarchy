@@ -81,7 +81,7 @@ def main() -> None:
     ax2.text(9000, 7.0 / 12.0 + 0.005, r"$7/12$", fontsize=7.8, color="#1f7a1f", ha="right")
 
     for px, py, txt, off in [
-        (35, 0.75, r"$n=35$", (-34, -18)),
+        (35, 0.75, r"$n=35$", (10, 12)),
         (145, 0.75, r"$n=145$", (10, 12)),
         (64, 2.0 / 3.0, r"$n=64$", (10, 12)),
         (38, 7.0 / 12.0, r"$n=38$", (-34, -18)),
@@ -94,7 +94,7 @@ def main() -> None:
     ax2.set_xlim(15, 10000)
     ax2.set_ylim(0.52, 0.88)
     ax2.set_xlabel(r"Hypercube dimension $n$ (log scale)")
-    ax2.set_ylabel(r"Certified upper bound on $\mathrm{ex}_e(Q_n, \mathcal{F})/e(Q_n)$")
+    ax2.set_ylabel(r"Certified upper bound on edge density")
     ax2.set_title(r"(b) Explicit All-$n$ Finite-Dimension Envelopes")
     ax2.legend(loc="upper right", fontsize=7.2, framealpha=0.93)
     ax2.grid(True, which="both", ls=":", alpha=0.32)
